@@ -1,6 +1,6 @@
 // Offline support: precache the app shell, then stale-while-revalidate every GET
 // (incl. the FontAwesome CDN). Bump CACHE to force-drop old caches.
-const CACHE = 'pillpal-v26.1.1';
+const CACHE = 'pillpal-v26.1.2';
 const SHELL = [
     './', 'index.html', 'styles.css', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png',
     'js_modules/app.js', 'js_modules/state.js', 'js_modules/ui.js', 'js_modules/actions.js',

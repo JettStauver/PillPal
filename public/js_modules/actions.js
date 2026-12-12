@@ -44,6 +44,17 @@ export function takePillAt(timestamp = getNow().getTime()) {
 
 export const takePill = () => takePillAt();
 
+/**
+ * Timestamp from which the next pill can be logged: earlyMinutes before its
+ * original due time, so snoozing never locks out a pill that was already due.
+ * Capped at half the interval so a dose can't be logged right after the last one.
+ */
+export function getTakeableFrom() {
+    const { settings: s, data: d } = getState();
+    const early = Math.min((s.earlyMinutes ?? 30) * 60000, d.currentInterval * 3600e3 / 2);
+    return d.nextDoseScheduled - (d.snoozeAddedMs || 0) - early;
+}
+
 let snoozeLock = false;
 export const isSnoozeLocked = () => snoozeLock;
 

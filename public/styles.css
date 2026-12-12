@@ -106,7 +106,7 @@ button:disabled { cursor: not-allowed; }
 #btn-snooze, #btn-undo { flex: 0 0 auto; min-height: clamp(3.5rem, 16dvh, 9rem); }
 #btn-snooze { background: var(--info); }
 #btn-undo { background: var(--warn); }
-#btn-take[data-state="first"], #btn-take[data-state="done"] { background: var(--ok); }
+#btn-take[data-state="first"], #btn-take[data-state="early"], #btn-take[data-state="done"] { background: var(--ok); }
 #btn-take[data-state="due"], #btn-take[data-state="reset"] { background: var(--bad); animation: pulse 2s infinite; }
 #btn-take[data-state="wait"] { background: var(--idle); color: var(--text); border: 2px solid var(--border); }
 .act:disabled { background: var(--idle) !important; color: var(--text); border: 2px dashed var(--border); box-shadow: none; animation: none; }

@@ -137,6 +137,7 @@
                 <div class="grid2">
                     <label class="stack">Target doses <input type="number" id="set-doses" min="1" max="24"></label>
                     <label class="stack">Standard interval (h) <input type="number" id="set-interval" step="0.25" min="0.25" max="24"></label>
+                    <label class="stack">Allow pill early by (min) <input type="number" id="set-early-mins" min="0" max="240"></label>
                 </div>
                 <label class="check"><input type="checkbox" id="set-use-endtime" onchange="updateSettingsVisibility()"> Use target end time</label>
                 <input type="time" id="set-endtime" aria-label="Target end time">
@@ -194,7 +195,7 @@
             <button onclick="saveSettings()" class="btn ok wide">Save &amp; Apply Changes</button>
             <div class="center foot">
                 <button onclick="hardReset()" class="link danger-text">Hard Reset (Wipe All Data)</button>
-                <p>v26.1.1</p>
+                <p>v26.1.2</p>
             </div>
         </div>
     </div>

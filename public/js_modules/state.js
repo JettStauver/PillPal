@@ -42,6 +42,8 @@ export const DEFAULT_STATE = {
         autoResetMinute: 0,
         idleResetHours: 16, // also reset if no dose taken/due for this long (0 = off)
 
+        earlyMinutes: 30, // pill can be logged this long before it is due (0 = only when due)
+
         // Snooze / eating window
         snoozeCount: 4,
         snoozeMinutes: 15,

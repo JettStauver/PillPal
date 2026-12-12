@@ -18,6 +18,7 @@ const NUMBERS = [
     ['set-min-interval', 'minInterval', 0.25, 24],
     ['set-step', 'step', 0.25, 12],
     ['set-min-doses', 'minDoses', 1, 24, true],
+    ['set-early-mins', 'earlyMinutes', 0, 240, true],
     ['set-snooze-count', 'snoozeCount', 0, 20, true],
     ['set-snooze-mins', 'snoozeMinutes', 1, 240, true],
     ['set-eat-before', 'eatBeforeMin', 0, 600, true],

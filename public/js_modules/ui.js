@@ -4,7 +4,7 @@
  */
 
 import { getState, getNow, getCap, isUndoLocked, DEFAULT_LABELS } from './state.js';
-import { isSnoozeLocked } from './actions.js';
+import { isSnoozeLocked, getTakeableFrom } from './actions.js';
 import { isAudioBlocked } from './audio.js';
 
 const MIN = 60 * 1000;
@@ -148,6 +148,7 @@ export function updateUI() {
 
         take = due
             ? { st: 'due', text: L.take, action: 'pill' }
+            : nowMs >= getTakeableFrom() ? { st: 'early', text: L.take, action: 'pill' }
             : { st: 'wait', text: `Wait ${fmtDur(next - nowMs)}`, action: 'none', disabled: true };
         snoozeOk = true;
     }

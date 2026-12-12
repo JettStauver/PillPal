@@ -88,4 +88,14 @@ NOW = at(12) + 16.1 * 3600e3; A.checkReset(); assert.equal(s.data.dosesTaken, 0,
 s = fresh({ idleResetHours: 0 }); NOW = at(8); A.takePill(); NOW = at(8, 0, 3); A.checkReset();
 assert.equal(s.data.dosesTaken, 1, 'idle reset off');
 
+// 11. Early window: 30 min before due; snoozing keeps the pill loggable; next dose counts from actual time
+s = fresh(); NOW = at(8); A.takePill();
+assert.equal(A.getTakeableFrom(), at(11, 30));
+NOW = at(12); A.checkReset(); s.data.snoozeAddedMs = 15 * 60000; s.data.nextDoseScheduled = at(12, 15);
+assert.equal(A.getTakeableFrom(), at(11, 30), 'snooze does not lock the button');
+NOW = at(11, 40); A.takePill();
+assert.equal(s.data.nextDoseScheduled, at(15, 40));
+s.settings.earlyMinutes = 240;
+assert.equal(A.getTakeableFrom(), at(13, 40), 'capped at half the interval');
+
 console.log('logic ok');
